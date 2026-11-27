@@ -15,17 +15,17 @@ window.FUNDRAISER_CONFIG = {
   // Your payment handles (leave blank "" to hide a payment button)
   payments: {
     // Example: "$YourCashtag" (include the $ sign)
-    cashApp: "$YourCashtag",
+    cashApp: "$ManTheManipulator",
 
     // Example: "YourVenmoUsername" (without the @)
-    venmo: "YourVenmoUsername",
+    venmo: "ManTheManipulator",
 
     // Example: "YourPayPalMeName" (the part after paypal.me/)
-    paypal: "YourPayPalMeName",
+    paypal: "ManTheManipulator",
 
     // Example: "fundraiser@example.com" or "(555) 123-4567"
     zelle: {
-      recipient: "fundraiser@example.com",
+      recipient: "samthompsonenterprises@gmail.com",
       name: "Workplace Fundraiser",
     },
   },
