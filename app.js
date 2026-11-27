@@ -9,6 +9,7 @@
   const titleEl = document.getElementById("title");
   const subtitleEl = document.getElementById("subtitle");
   const footerEl = document.getElementById("footer-note");
+  const buildVersionEl = document.getElementById("build-version");
   const itemListEl = document.getElementById("item-list");
   const qtyValueEl = document.getElementById("qty-value");
   const qtyMinusBtn = document.getElementById("qty-minus");
@@ -32,6 +33,20 @@
     titleEl.textContent = config.title;
     subtitleEl.textContent = config.subtitle;
     footerEl.textContent = config.footerNote;
+    if (buildVersionEl && config.buildVersion) {
+      buildVersionEl.textContent = `v${config.buildVersion}`;
+    }
+  }
+
+  function showLoadingState() {
+    eyebrowEl.textContent = config.eyebrow;
+    titleEl.textContent = "Loading...";
+    subtitleEl.textContent = "Fetching today's menu.";
+    footerEl.textContent = config.footerNote;
+    if (buildVersionEl && config.buildVersion) {
+      buildVersionEl.textContent = `v${config.buildVersion}`;
+    }
+    itemListEl.innerHTML = '<div class="loading-state">Loading today\'s menu...</div>';
   }
 
   function parseCsv(text) {
@@ -173,12 +188,12 @@
         selectedItem = null;
         quantity = 1;
       }
-
+    } catch {
+      // Fall back silently to config.js defaults
+    } finally {
       applyHeaderText();
       renderItems();
       updateUI();
-    } catch {
-      // Fall back silently to config.js defaults
     }
   }
 
@@ -353,8 +368,24 @@
     }
   });
 
-  applyHeaderText();
-  renderItems();
-  updateUI();
-  loadFromGoogleSheet();
+  if (config.sheetCsvUrl) {
+    showLoadingState();
+    updateUI();
+    loadFromGoogleSheet();
+  } else {
+    applyHeaderText();
+    renderItems();
+    updateUI();
+  }
+
+  if ("serviceWorker" in navigator) {
+    const swVersion = encodeURIComponent(config.buildVersion || "1");
+    navigator.serviceWorker.register(`./sw.js?v=${swVersion}`).catch(() => {});
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+  }
 })();

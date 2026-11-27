@@ -4,6 +4,9 @@
  * from your Google Sheet, falling back to the defaults below if offline.
  */
 window.FUNDRAISER_CONFIG = {
+  // Bump this when you push code/config changes so phones refresh immediately:
+  buildVersion: "2026.11.27.1",
+
   // Paste your "Publish to web -> CSV" Google Sheets URL here to manage menus from your phone:
   sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR5LIk00vn0gw93gIegLzikyVIGQ9JyYFxbEPAgq6EeJmcvyPPsYymktY-wnJMPY2M4ortlxj66q8GW/pub?gid=0&single=true&output=csv",
 
