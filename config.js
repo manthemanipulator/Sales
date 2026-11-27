@@ -5,7 +5,7 @@
  */
 window.FUNDRAISER_CONFIG = {
   // Paste your "Publish to web -> CSV" Google Sheets URL here to manage menus from your phone:
-  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsM1I86ciFtR_F8DI0YvlapUTx2AaIhPoa0pOvAFNv66DoooGpCXCPjny_KY9G8_k6s3lShDYlF6eL/pub?gid=1643275372&single=true&output=csv",
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR5LIk00vn0gw93gIegLzikyVIGQ9JyYFxbEPAgq6EeJmcvyPPsYymktY-wnJMPY2M4ortlxj66q8GW/pub?gid=0&single=true&output=csv",
 
   eyebrow: "TODAY'S FUNDRAISER",
   title: "Burrito Day",

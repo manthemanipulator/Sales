@@ -97,40 +97,74 @@
       if (rows.length < 2) return;
 
       const headers = rows[0].map((h) => h.toLowerCase());
-      const idx = {
-        type: headers.indexOf("type"),
-        name: headers.indexOf("name"),
-        description: headers.indexOf("description"),
-        price: headers.indexOf("price"),
-        squareUrl: headers.indexOf("squareurl"),
-        active: headers.indexOf("active"),
-      };
-
       const sheetItems = [];
 
-      for (let i = 1; i < rows.length; i += 1) {
-        const cols = rows[i];
-        const rowType = (cols[idx.type] || "").toLowerCase();
-        const activeVal = idx.active >= 0 ? cols[idx.active] : "TRUE";
+      // Format A: Simple "Today" tab (Event Name in B1, Subtitle in B2, items starting at header row "Item")
+      const itemHeaderRowIdx = rows.findIndex((r) => (r[0] || "").toLowerCase() === "item");
+      if (itemHeaderRowIdx !== -1 && (rows[0][0] || "").toLowerCase() === "event name") {
+        if (rows[0][1]) config.title = rows[0][1];
+        if (rows[1] && (rows[1][0] || "").toLowerCase() === "subtitle" && rows[1][1]) {
+          config.subtitle = rows[1][1];
+        }
 
-        if (!isTruthy(activeVal)) continue;
+        const itemHeaders = rows[itemHeaderRowIdx].map((h) => h.toLowerCase());
+        const colIdx = {
+          name: itemHeaders.indexOf("item"),
+          description: itemHeaders.indexOf("description"),
+          price: itemHeaders.indexOf("price"),
+          squareUrl: itemHeaders.findIndex((h) => h.includes("square")),
+        };
 
-        if (rowType === "event") {
-          if (cols[idx.name]) config.title = cols[idx.name];
-          if (cols[idx.description]) config.subtitle = cols[idx.description];
-        } else if (rowType === "item") {
-          const name = cols[idx.name] || "";
-          const rawPrice = (cols[idx.price] || "").replace(/[^0-9.]/g, "");
+        for (let i = itemHeaderRowIdx + 1; i < rows.length; i += 1) {
+          const cols = rows[i];
+          const name = cols[colIdx.name] || "";
+          const rawPrice = ((colIdx.price >= 0 ? cols[colIdx.price] : "") || "").replace(/[^0-9.]/g, "");
           const price = parseFloat(rawPrice);
           if (!name || Number.isNaN(price)) continue;
 
           sheetItems.push({
             id: `sheet-${i}`,
             name,
-            description: idx.description >= 0 ? cols[idx.description] || "" : "",
+            description: colIdx.description >= 0 ? cols[colIdx.description] || "" : "",
             price,
-            squareUrl: idx.squareUrl >= 0 ? cols[idx.squareUrl] || "" : "",
+            squareUrl: colIdx.squareUrl >= 0 ? cols[colIdx.squareUrl] || "" : "",
           });
+        }
+      } else {
+        // Format B: Single-table CSV (type, name, description, price, squareUrl, active)
+        const idx = {
+          type: headers.indexOf("type"),
+          name: headers.indexOf("name"),
+          description: headers.indexOf("description"),
+          price: headers.indexOf("price"),
+          squareUrl: headers.indexOf("squareurl"),
+          active: headers.indexOf("active"),
+        };
+
+        for (let i = 1; i < rows.length; i += 1) {
+          const cols = rows[i];
+          const rowType = (cols[idx.type] || "").toLowerCase();
+          const activeVal = idx.active >= 0 ? cols[idx.active] : "TRUE";
+
+          if (!isTruthy(activeVal)) continue;
+
+          if (rowType === "event") {
+            if (cols[idx.name]) config.title = cols[idx.name];
+            if (cols[idx.description]) config.subtitle = cols[idx.description];
+          } else if (rowType === "item") {
+            const name = cols[idx.name] || "";
+            const rawPrice = (cols[idx.price] || "").replace(/[^0-9.]/g, "");
+            const price = parseFloat(rawPrice);
+            if (!name || Number.isNaN(price)) continue;
+
+            sheetItems.push({
+              id: `sheet-${i}`,
+              name,
+              description: idx.description >= 0 ? cols[idx.description] || "" : "",
+              price,
+              squareUrl: idx.squareUrl >= 0 ? cols[idx.squareUrl] || "" : "",
+            });
+          }
         }
       }
 
