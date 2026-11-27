@@ -247,8 +247,39 @@ body {
   cursor: not-allowed;
 }
 
-.pay-btn-full {
-  grid-column: 1 / -1;
+.pay-btn[data-method="cashApp"]:not(:disabled) {
+  background: #00b83b;
+}
+.pay-btn[data-method="cashApp"]:not(:disabled):hover {
+  background: #009e32;
+}
+
+.pay-btn[data-method="venmo"]:not(:disabled) {
+  background: #008cff;
+}
+.pay-btn[data-method="venmo"]:not(:disabled):hover {
+  background: #0077db;
+}
+
+.pay-btn[data-method="paypal"]:not(:disabled) {
+  background: #003087;
+}
+.pay-btn[data-method="paypal"]:not(:disabled):hover {
+  background: #002266;
+}
+
+.pay-btn[data-method="square"]:not(:disabled) {
+  background: #4a4f55;
+}
+.pay-btn[data-method="square"]:not(:disabled):hover {
+  background: #383c41;
+}
+
+.pay-btn[data-method="zelle"]:not(:disabled) {
+  background: #6d1ed4;
+}
+.pay-btn[data-method="zelle"]:not(:disabled):hover {
+  background: #5915b3;
 }
 
 /* Footer */
