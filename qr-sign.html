@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundraiser QR Sign</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f6f4ef;
+      color: #1e1d1a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 24px;
+    }
+    .sign {
+      background: #ffffff;
+      border: 2px solid #1e1d1a;
+      border-radius: 28px;
+      padding: 40px 36px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #66625a;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: #66625a;
+      line-height: 1.4;
+    }
+    .qr-wrap {
+      display: inline-block;
+      padding: 12px;
+      border: 1.5px solid #e3dfd7;
+      border-radius: 20px;
+      background: #ffffff;
+      margin-bottom: 20px;
+    }
+    .qr-wrap img {
+      display: block;
+      width: 260px;
+      height: 260px;
+      image-rendering: pixelated;
+    }
+    .methods {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e1d1a;
+    }
+    .url {
+      margin: 0;
+      font-size: 12px;
+      color: #7d786f;
+      word-break: break-all;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .sign { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sign">
+    <p class="eyebrow">ORDER &amp; PAY</p>
+    <h1>Scan to Pay</h1>
+    <p class="sub">Pick your item, choose how you want to pay, and show your confirmation at the table.</p>
+    <div class="qr-wrap">
+      <img src="fundraiser-qr.png" alt="QR Code for https://manthemanipulator.github.io/Sales/" />
+    </div>
+    <p class="methods">Cash App &bull; Venmo &bull; PayPal &bull; Card (Square) &bull; Zelle</p>
+    <p class="url">https://manthemanipulator.github.io/Sales/</p>
+  </main>
+</body>
+</html>
