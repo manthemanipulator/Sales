@@ -216,12 +216,12 @@ body {
 
 .pay-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 8px;
 }
 
 .pay-btn {
-  padding: 16px 12px;
+  padding: 13px 16px;
   border-radius: var(--radius-btn);
   border: 1.5px solid transparent;
   background: var(--text);
