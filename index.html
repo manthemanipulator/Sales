@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundraiser Order &amp; Pay</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-label="Fundraiser Order">
+      <header class="header">
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 class="title" id="title"></h1>
+        <p class="subtitle" id="subtitle"></p>
+      </header>
+
+      <div class="section">
+        <h2 class="section-label">1 &middot; YOUR ORDER</h2>
+        <div class="item-list" id="item-list" role="radiogroup" aria-label="Menu items"></div>
+
+        <div class="quantity-row">
+          <span class="quantity-label">Quantity</span>
+          <div class="stepper">
+            <button type="button" class="stepper-btn" id="qty-minus" aria-label="Decrease quantity">&minus;</button>
+            <span class="stepper-value" id="qty-value" aria-live="polite">1</span>
+            <button type="button" class="stepper-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="total-row">
+          <span class="total-label">Total</span>
+          <span class="total-amount" id="total-amount" aria-live="polite">$0.00</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-label">2 &middot; PAY WITH</h2>
+        <p class="pay-hint" id="pay-hint">Choose an item above first.</p>
+
+        <div class="pay-grid" id="pay-grid">
+          <button type="button" class="pay-btn" data-method="cashApp" disabled>Cash App</button>
+          <button type="button" class="pay-btn" data-method="venmo" disabled>Venmo</button>
+          <button type="button" class="pay-btn" data-method="paypal" disabled>PayPal</button>
+          <button type="button" class="pay-btn" data-method="square" disabled>Card (Square)</button>
+          <button type="button" class="pay-btn pay-btn-full" data-method="zelle" disabled>Zelle</button>
+        </div>
+      </div>
+
+      <footer class="footer" id="footer-note"></footer>
+    </section>
+  </main>
+
+  <!-- Zelle instructions modal -->
+  <div class="modal-backdrop" id="zelle-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="zelle-modal-title">
+      <button type="button" class="modal-close" id="zelle-close" aria-label="Close">&times;</button>
+      <p class="eyebrow">PAY WITH ZELLE</p>
+      <h2 class="modal-title" id="zelle-modal-title">Send <span id="zelle-amount">$0.00</span></h2>
+      <p class="modal-desc">
+        Open your banking app, choose <strong>Send Money with Zelle</strong>, and send to:
+      </p>
+
+      <div class="copy-box">
+        <div>
+          <div class="copy-name" id="zelle-name"></div>
+          <div class="copy-value" id="zelle-recipient"></div>
+        </div>
+        <button type="button" class="copy-btn" id="zelle-copy">Copy</button>
+      </div>
+
+      <p class="modal-memo">
+        Include note: <strong id="zelle-memo"></strong>
+      </p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+type,name,description,price,squareUrl,active
+event,Burrito Day,"Pick your order, then choose how you want to pay.",,,"TRUE"
+item,Burrito,"Fresh, made today",8,https://square.link/u/your-burrito-link,TRUE
+item,Burrito + Drink,Any canned drink,10,https://square.link/u/your-burrito-drink-link,TRUE
+item,Taco Plate,3 tacos + rice & beans,12,https://square.link/u/your-taco-link,FALSE
